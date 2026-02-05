@@ -1,0 +1,207 @@
+/* pages/patient/patient.wxss */
+.container {
+  padding: 0;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  padding-bottom: 200rpx;
+}
+
+/* 头部 */
+.header-user {
+  background: #fff;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.avatar {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #eee;
+}
+.user-detail {
+  display: flex;
+  flex-direction: column;
+}
+.nickname {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+.phone {
+  font-size: 28rpx;
+  color: #666;
+}
+.header-actions {
+  position: absolute;
+  right: 30rpx;
+  top: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.action-btn {
+  font-size: 24rpx;
+  color: #fa8c16;
+  margin-bottom: 8rpx;
+}
+.action-btn.red {
+  color: #ff4d4f;
+}
+.action-btn.orange {
+  color: #fa8c16;
+}
+.action-btn.small {
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 已绑定就诊人区域 */
+.patient-section {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 30rpx;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+.section-action {
+  font-size: 26rpx;
+  color: #fa8c16;
+}
+
+.patient-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.patient-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #eee;
+}
+.patient-info {
+  flex: 1;
+}
+.patient-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+.patient-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 16rpx;
+}
+.tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  margin-right: 10rpx;
+}
+.tag.orange {
+  background: #fff7e6;
+  color: #fa8c16;
+  border: 1rpx solid #ffd591;
+}
+.tag.green {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 1rpx solid #b7eb8f;
+}
+.patient-detail {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100rpx;
+  padding: 0 60rpx;
+}
+.empty-img {
+  width: 280rpx;
+  height: 280rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.8;
+}
+.empty-text {
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 底部按钮 */
+.footer-btns {
+  position: fixed;
+  bottom: 50rpx;
+  left: 0;
+  width: 100%;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+}
+.btn-col {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.btn {
+  width: 100% !important;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-weight: normal;
+  padding: 0 10rpx;
+}
+.btn.primary {
+  background: #ff6b00;
+  color: #fff;
+}
+.btn.outline {
+  background: #fff;
+  border: 2rpx solid #ff6b00;
+  color: #ff6b00;
+}
+.btn-desc {
+  font-size: 20rpx;
+  color: #999;
+  text-align: center;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: #ff4d4f;
+  padding: 10rpx 20rpx;
+  align-self: center;
+}
+

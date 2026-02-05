@@ -1,0 +1,94 @@
+<!--医生列表页-->
+<view class="container">
+  <!-- 顶部日期选择器 -->
+  <scroll-view class="date-bar" scroll-x>
+    <view class="date-item-wrap">
+      <view 
+        class="date-item {{item.selected ? 'active' : ''}}"
+        wx:for="{{dateList}}"
+        wx:key="date"
+        bindtap="selectDate"
+        data-index="{{index}}"
+      >
+        <text class="week">{{item.week}}</text>
+        <text class="day">{{item.day}}</text>
+        <text class="month">{{item.month}}月</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 医生列表 -->
+  <scroll-view class="doctor-list" scroll-y>
+    <view class="doctor-card" wx:for="{{doctors}}" wx:key="id">
+      <!-- 医生头部信息 -->
+      <view class="doctor-header" bindtap="goToDetail" data-id="{{item.id}}">
+        <image class="avatar" src="{{item.avatar || '/images/tab_profile.png'}}" mode="aspectFill"></image>
+        <view class="info">
+          <text class="name">{{item.name}}</text>
+          <text class="title">{{item.title}}</text>
+        </view>
+      </view>
+
+      <!-- 排班时段 -->
+      <view class="schedule-list">
+        <!-- 上午 -->
+        <view class="schedule-row" wx:if="{{item.schedule_am}}">
+          <text class="time-label">上午</text>
+          <view class="spacer"></view>
+          <button 
+            class="book-btn {{item.schedule_am.left_count > 0 ? '' : 'disabled'}}"
+            catchtap="onBook"
+            data-doctor="{{item}}"
+            data-schedule="{{item.schedule_am}}"
+          >
+            {{item.schedule_am.left_count > 0 ? '预约' : '约满'}}
+          </button>
+        </view>
+        <!-- 下午 -->
+        <view class="schedule-row" wx:if="{{item.schedule_pm}}">
+          <text class="time-label">下午</text>
+          <view class="spacer"></view>
+          <button 
+            class="book-btn {{item.schedule_pm.left_count > 0 ? '' : 'disabled'}}"
+            catchtap="onBook"
+            data-doctor="{{item}}"
+            data-schedule="{{item.schedule_pm}}"
+          >
+            {{item.schedule_pm.left_count > 0 ? '预约' : '约满'}}
+          </button>
+        </view>
+        <!-- 无排班 -->
+        <view class="no-schedule" wx:if="{{!item.schedule_am && !item.schedule_pm}}">
+          <text>当日无排班</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{doctors.length === 0}}">
+      暂无医生数据
+    </view>
+  </scroll-view>
+
+  <!-- 时间段选择弹窗 -->
+  <view class="modal-mask" wx:if="{{showTimeModal}}" bindtap="closeTimeModal"></view>
+  <view class="modal-container" wx:if="{{showTimeModal}}">
+    <view class="modal-header">
+      <text>{{dateList[selectedDateIndex].date}} {{selectedSchedule.time_type === 1 ? '上午' : '下午'}} | 杭州钱塘牙科医院</text>
+    </view>
+    <view class="time-slots">
+      <view 
+        class="time-slot {{item.selected ? 'active' : ''}}"
+        wx:for="{{timeSlots}}"
+        wx:key="index"
+        bindtap="selectTimeSlot"
+        data-index="{{index}}"
+      >
+        {{item.start}} - {{item.end}}
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeTimeModal">取消</button>
+      <button class="confirm-btn" bindtap="confirmBook">确定</button>
+    </view>
+  </view>
+</view>

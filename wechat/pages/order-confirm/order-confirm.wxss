@@ -1,0 +1,145 @@
+/* 订单确认页样式 */
+.container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+.section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+.add-btn {
+  font-size: 26rpx;
+  color: #ff6b00;
+}
+
+.patient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.patient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background: #f9f9f9;
+  border-radius: 8rpx;
+  border: 2rpx solid transparent;
+}
+.patient-item.selected {
+  border-color: #ff6b00;
+  background: #fff5f0;
+}
+.patient-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+.patient-phone {
+  font-size: 26rpx;
+  color: #666;
+}
+.check-icon {
+  color: #ff6b00;
+  font-size: 36rpx;
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+.product-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+.product-item:last-child {
+  border-bottom: none;
+}
+.product-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 8rpx;
+  margin-right: 20rpx;
+}
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.product-name {
+  font-size: 28rpx;
+  color: #333;
+}
+.price-row {
+  display: flex;
+  justify-content: space-between;
+}
+.price {
+  font-size: 30rpx;
+  color: #ff6b00;
+  font-weight: bold;
+}
+.quantity {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.remark-box {
+  display: flex;
+  align-items: center;
+}
+.remark-input {
+  flex: 1;
+  margin-left: 20rpx;
+  font-size: 28rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.1);
+}
+.total-box {
+  flex: 1;
+}
+.total-price {
+  font-size: 40rpx;
+  color: #ff6b00;
+  font-weight: bold;
+}
+.submit-btn {
+  width: 240rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  background: #ff6b00;
+  color: #fff;
+  font-size: 30rpx;
+  border-radius: 35rpx;
+  margin: 0;
+  padding: 0;
+}

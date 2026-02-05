@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 头部用户信息 -->
+  <view class="header-user">
+    <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+    <view class="user-detail">
+      <text class="nickname">{{userInfo.nickName}}</text>
+      <text class="phone">{{userInfo.phone}}</text>
+    </view>
+    <view class="header-actions">
+      <text class="action-btn red" bindtap="handleLogout">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 已绑定就诊人列表 -->
+  <view class="patient-section" wx:if="{{patients.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">已绑定就诊人</text>
+    </view>
+    
+    <view class="patient-item" wx:for="{{patients}}" wx:key="id">
+      <view class="patient-info" bindtap="setDefault" data-id="{{item.id}}">
+        <view class="patient-name-row">
+          <text class="patient-name">{{item.name}}</text>
+          <text class="tag orange">{{item.relation}}</text>
+          <text class="tag green" wx:if="{{item.is_default}}">默认</text>
+        </view>
+        <view class="patient-detail">
+          <text>手机 {{item.phone}}</text>
+        </view>
+        <view class="patient-detail">
+          <text>病历号 {{item.medical_id}}</text>
+        </view>
+        <view class="patient-detail" wx:if="{{item.clinic_name}}">
+          <text>门诊 {{item.clinic_name}}</text>
+        </view>
+      </view>
+      <text class="delete-btn" bindtap="deletePatient" data-id="{{item.id}}">删除</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{patients.length === 0}}">
+    <text class="empty-text">暂无就诊人，请创建</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="footer-btns">
+    <button class="btn primary" bindtap="createNew">创建新就诊人</button>
+  </view>
+</view>

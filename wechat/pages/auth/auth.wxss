@@ -1,0 +1,61 @@
+/* pages/auth/auth.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 150rpx;
+  background-color: #fff;
+  height: 100vh;
+}
+
+.logo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 100rpx;
+}
+.logo {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+.app-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.auth-box {
+  width: 80%;
+  border-top: 1rpx solid #eee;
+  padding-top: 40rpx;
+  margin-bottom: 100rpx;
+}
+.auth-title {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+.auth-desc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.btn-box {
+  width: 80%;
+}
+.login-btn {
+  background-color: #ff6b00;
+  color: #fff;
+  border-radius: 50rpx;
+  margin-bottom: 30rpx;
+  font-weight: normal;
+}
+.cancel-btn {
+  background-color: #fff;
+  color: #999;
+  font-size: 28rpx;
+}
+.cancel-btn::after {
+  border: none;
+}

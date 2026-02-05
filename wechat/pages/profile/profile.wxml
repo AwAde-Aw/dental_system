@@ -1,0 +1,151 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  
+  <!-- 1. 顶部头部 -->
+  <view class="header">
+    <image class="header-bg" src="/images/profile_bg.png" mode="aspectFill"></image>
+    <view class="header-mask"></view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-body">
+
+    <!-- 用户信息框 -->
+    <view class="user-info-box" bindtap="goToLogin">
+      <!-- 未登录 -->
+      <block wx:if="{{!hasUserInfo}}">
+        <view class="avatar-box">
+          <image class="avatar" src="/images/tab_profile.png"></image>
+        </view>
+        <view class="info-text">
+          <text class="nickname">登录/注册</text>
+          <text class="tip">享受更好的服务体验</text>
+        </view>
+      </block>
+
+      <!-- 已登录 -->
+      <block wx:else>
+        <view class="avatar-box">
+          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+        </view>
+        <view class="info-text">
+          <text class="nickname">{{userInfo.nickName}}</text>
+          <text class="tip">欢迎回来</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 已绑就诊人信息条 -->
+    <view class="patient-header-bar" wx:if="{{hasUserInfo && patients.length > 0}}">
+      <text class="bar-text">已绑{{patients.length}}名就诊人</text>
+      <view class="bar-actions">
+        <text class="bar-action" bindtap="goToPatientPage">管理</text>
+        <text class="bar-divider">|</text>
+        <text class="bar-action" bindtap="openSwitchModal">切换</text>
+      </view>
+    </view>
+    
+    <!-- 就诊人卡片 -->
+    <view class="card patient-card" wx:if="{{hasUserInfo}}" bindtap="goToPatientPage">
+      
+      <!-- 无就诊人时显示添加按钮 -->
+      <block wx:if="{{patients.length === 0}}">
+        <view class="card-header">
+          <text class="card-title">就诊人(0)</text>
+        </view>
+        <view class="add-patient-box">
+          <view class="plus-btn">+</view>
+          <text class="add-text">绑定就诊人</text>
+        </view>
+      </block>
+      
+      <!-- 有就诊人时显示就诊人信息 -->
+      <block wx:else>
+        <!-- 浮动的橙色标签 -->
+        <view class="floating-tag">就诊人</view>
+        
+        <!-- 就诊人内容 -->
+        <view class="patient-display">
+          <image class="patient-big-avatar" src="{{userInfo.avatarUrl || 'https://img.icons8.com/ios-filled/100/999999/user-male-circle.png'}}"></image>
+          <view class="patient-info">
+            <text class="patient-name">{{patients[currentPatientIndex].name}}</text>
+            <text class="patient-phone">{{patients[currentPatientIndex].phone}}</text>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <!-- 2. 我的订单 -->
+    <view class="card">
+      <view class="card-header" bindtap="goToMyOrder">
+        <text class="card-title">我的订单</text>
+        <text class="card-more">全部订单 ></text>
+      </view>
+      <view class="icon-grid">
+        <view class="grid-item" bindtap="goToMyOrder" data-status="0">
+          <image class="grid-icon" src="https://img.icons8.com/ios/50/333333/wallet.png"></image>
+          <text class="grid-text">待付款</text>
+        </view>
+        <view class="grid-item" bindtap="goToMyOrder" data-status="1">
+          <image class="grid-icon" src="https://img.icons8.com/ios/50/333333/ticket.png"></image>
+          <text class="grid-text">待核销</text>
+        </view>
+        <view class="grid-item" bindtap="goToMyOrder" data-status="2">
+          <image class="grid-icon" src="https://img.icons8.com/ios/50/333333/checkmark.png"></image>
+          <text class="grid-text">已完成</text>
+        </view>
+        <view class="grid-item" bindtap="goToMyOrder" data-status="4">
+          <image class="grid-icon" src="https://img.icons8.com/ios/50/333333/return.png"></image>
+          <text class="grid-text">退换/售后</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. 我的服务 -->
+    <view class="card">
+      <view class="card-header">
+        <text class="card-title">我的服务</text>
+      </view>
+      <view class="icon-grid">
+        <view class="grid-item" bindtap="goToMyAppointment">
+          <image class="grid-icon" src="https://img.icons8.com/dusk/64/000000/calendar.png"></image>
+          <text class="grid-text">我的预约</text>
+        </view>
+        <view class="grid-item">
+          <image class="grid-icon" src="https://img.icons8.com/dusk/64/000000/gift.png"></image>
+          <text class="grid-text">我的活动</text>
+        </view>
+        <view class="grid-item">
+          <image class="grid-icon" src="https://img.icons8.com/dusk/64/000000/map-pin.png"></image>
+          <text class="grid-text">地址管理</text>
+        </view>
+      </view>
+    </view>
+
+
+
+  </view>
+
+  <!-- 切换就诊人弹窗 -->
+  <view class="modal-mask" wx:if="{{showSwitchModal}}" bindtap="closeSwitchModal"></view>
+  <view class="modal-container" wx:if="{{showSwitchModal}}">
+    <view class="modal-header">
+      <text class="modal-title">切换就诊人</text>
+      <text class="modal-close" bindtap="closeSwitchModal">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="patient-list-item" wx:for="{{patients}}" wx:key="medicalId" bindtap="selectPatient" data-index="{{index}}">
+        <image class="list-avatar" src="https://img.icons8.com/ios-filled/50/999999/user-male-circle.png"></image>
+        <view class="list-info">
+          <view class="list-name-row">
+            <text class="list-name">{{item.name}}</text>
+            <text class="list-tag" wx:if="{{item.relation === '本人'}}">本人</text>
+          </view>
+          <text class="list-medical">病历号：{{item.medicalId}}</text>
+        </view>
+        <text class="list-selected" wx:if="{{currentPatientIndex === index}}">已选</text>
+      </view>
+    </view>
+  </view>
+</view>
+

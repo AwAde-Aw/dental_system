@@ -1,0 +1,33 @@
+<!--科室选择页-->
+<view class="container">
+  <!-- 左侧一级分类 -->
+  <scroll-view class="left-nav" scroll-y>
+    <view 
+      class="nav-item {{currentCategoryIndex === index ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="selectCategory"
+      data-index="{{index}}"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 右侧子科室列表 -->
+  <scroll-view class="right-content" scroll-y>
+    <view 
+      class="dept-item"
+      wx:for="{{subDepts}}"
+      wx:key="id"
+      bindtap="goToDoctorList"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}"
+    >
+      <text class="dept-name">{{item.name}}</text>
+      <text class="arrow">></text>
+    </view>
+    <view class="empty-tip" wx:if="{{subDepts.length === 0}}">
+      暂无科室
+    </view>
+  </scroll-view>
+</view>

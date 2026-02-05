@@ -1,0 +1,17 @@
+<!--pages/auth/auth.wxml-->
+<view class="container">
+  <view class="logo-box">
+    <image class="logo" src="/images/tab_home_active.png" mode="widthFix"></image>
+    <text class="app-name">杭州钱塘牙科医院</text>
+  </view>
+
+  <view class="auth-box">
+    <view class="auth-title">该程序将获取以下授权</view>
+    <view class="auth-desc">获取您的公开信息（昵称、头像等）</view>
+  </view>
+
+  <view class="btn-box">
+    <button class="login-btn" bindtap="goToUserInfo">立即登录</button>
+    <button class="cancel-btn" bindtap="goBack">暂不登录</button>
+  </view>
+</view>

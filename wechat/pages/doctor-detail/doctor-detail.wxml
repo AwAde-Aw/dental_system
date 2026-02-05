@@ -1,0 +1,86 @@
+<!--医生详情页-->
+<view class="container">
+  <!-- 医生信息头部 -->
+  <view class="doctor-header">
+    <image class="avatar" src="{{doctor.avatar || '/images/tab_profile.png'}}" mode="aspectFill"></image>
+    <view class="name">{{doctor.name}}</view>
+    <!-- 标签 -->
+    <view class="tags" wx:if="{{doctor.tags}}">
+      <text class="tag" wx:for="{{doctor.tagList}}" wx:key="index">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 预约挂号区 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="indicator"></view>
+      <text class="section-title">预约挂号</text>
+    </view>
+    
+    <view class="schedule-list">
+      <block wx:for="{{scheduleGroups}}" wx:key="date">
+        <view class="schedule-date-header">{{item.date}} {{item.week}}</view>
+        <view class="schedule-row" wx:for="{{item.schedules}}" wx:for-item="sch" wx:key="id">
+          <text class="time-label">{{sch.time_type === 1 ? '上午' : '下午'}}</text>
+          <view class="spacer"></view>
+          <button 
+            class="book-btn {{sch.left_count > 0 ? '' : 'disabled'}}"
+            bindtap="onBook"
+            data-schedule="{{sch}}"
+            data-date="{{item.date}}"
+          >
+            {{sch.left_count > 0 ? '预约' : '约满'}}
+          </button>
+        </view>
+      </block>
+      <view class="empty-tip" wx:if="{{scheduleGroups.length === 0}}">
+        暂无可预约时间
+      </view>
+    </view>
+    
+    <view class="view-all" wx:if="{{schedules.length > 4}}">
+      <text>查看全部可约信息</text>
+    </view>
+  </view>
+
+  <!-- 医生擅长 -->
+  <view class="section" wx:if="{{doctor.good_at}}">
+    <view class="section-header">
+      <view class="indicator"></view>
+      <text class="section-title">医生擅长</text>
+    </view>
+    <view class="section-content">{{doctor.good_at}}</view>
+  </view>
+
+  <!-- 医生简介 -->
+  <view class="section" wx:if="{{doctor.intro}}">
+    <view class="section-header">
+      <view class="indicator"></view>
+      <text class="section-title">医生简介</text>
+    </view>
+    <view class="section-content">{{doctor.intro}}</view>
+  </view>
+
+  <!-- 时间段选择弹窗 -->
+  <view class="modal-mask" wx:if="{{showTimeModal}}" bindtap="closeTimeModal"></view>
+  <view class="modal-container" wx:if="{{showTimeModal}}">
+    <view class="modal-header">
+      <text>{{selectedSchedule.work_date}} {{selectedSchedule.time_type === 1 ? '上午' : '下午'}} | 杭州钱塘牙科医院</text>
+    </view>
+    <view class="time-slots">
+      <view 
+        class="time-slot {{item.selected ? 'active' : ''}}"
+        wx:for="{{timeSlots}}"
+        wx:key="index"
+        bindtap="selectTimeSlot"
+        data-index="{{index}}"
+      >
+        {{item.start}} - {{item.end}}
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeTimeModal">取消</button>
+      <button class="confirm-btn" bindtap="confirmBook">确定</button>
+    </view>
+  </view>
+</view>

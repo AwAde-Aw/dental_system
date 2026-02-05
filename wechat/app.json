@@ -1,0 +1,61 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/intro/intro",
+    "pages/shop/shop",
+    "pages/profile/profile",
+    "pages/auth/auth",
+    "pages/userinfo/userinfo",
+    "pages/patient/patient",
+    "pages/patient-form/patient-form",
+    "pages/dept-select/dept-select",
+    "pages/doctor-list/doctor-list",
+    "pages/doctor-detail/doctor-detail",
+    "pages/appointment/appointment",
+    "pages/product-detail/product-detail",
+    "pages/cart/cart",
+    "pages/order-confirm/order-confirm",
+    "pages/my-orders/my-orders",
+    "pages/my-appointment/my-appointment",
+    "pages/consult/consult"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "杭州钱塘牙科医院",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff6b00",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab_home.png",
+        "selectedIconPath": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/intro/intro",
+        "text": "医院简介",
+        "iconPath": "images/tab_intro.png",
+        "selectedIconPath": "images/tab_intro_active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "爱牙商城",
+        "iconPath": "images/tab_shop.png",
+        "selectedIconPath": "images/tab_shop_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab_profile.png",
+        "selectedIconPath": "images/tab_profile_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

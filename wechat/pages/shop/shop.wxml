@@ -1,0 +1,70 @@
+<!--商城页面-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <icon type="search" size="16"></icon>
+    <input class="search-input" placeholder="输入商品名称" bindinput="onSearchInput" bindconfirm="onSearch"/>
+  </view>
+
+  <!-- 推荐商品区域 -->
+  <view class="section" wx:if="{{recommendProducts.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">商家推荐</text>
+    </view>
+    <scroll-view class="recommend-scroll" scroll-x="{{true}}">
+      <view class="recommend-item" wx:for="{{recommendProducts}}" wx:key="id" bindtap="goToProductDetail" data-id="{{item.id}}">
+        <image class="recommend-img" src="{{item.cover_img}}" mode="aspectFill"></image>
+        <view class="recommend-info">
+          <text class="recommend-name">{{item.name}}</text>
+          <view class="price-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.original_price}}">¥{{item.original_price}}</text>
+          </view>
+        </view>
+        <image class="cart-icon-img" src="https://img.icons8.com/material-outlined/48/000000/shopping-cart--v1.png" catchtap="addToCart" data-id="{{item.id}}"></image>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 分类和商品列表 -->
+  <view class="main-content">
+    <!-- 左侧分类 -->
+    <scroll-view class="category-list" scroll-y="{{true}}">
+      <view class="category-item {{currentCategory === item.id ? 'active' : ''}}" 
+            wx:for="{{categories}}" wx:key="id" 
+            bindtap="selectCategory" data-id="{{item.id}}">
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view class="product-list" scroll-y="{{true}}">
+      <!-- 二级分类标签 -->
+      <scroll-view class="sub-category-bar" scroll-x="true" enable-flex="true" wx:if="{{subCategories.length > 0}}">
+        <view class="sub-item {{currentSubCategory === item.id ? 'active' : ''}}" 
+              wx:for="{{subCategories}}" wx:key="id"
+              bindtap="selectSubCategory" data-id="{{item.id}}">
+          {{item.name}}
+        </view>
+      </scroll-view>
+
+      <!-- 商品卡片 -->
+      <view class="product-card" wx:for="{{products}}" wx:key="id" bindtap="goToProductDetail" data-id="{{item.id}}">
+        <image class="product-img" src="{{item.cover_img}}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-subtitle">{{item.subtitle}}</text>
+          <view class="price-row">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.original_price}}">¥{{item.original_price}}</text>
+          </view>
+        </view>
+        <image class="cart-btn-img" src="https://img.icons8.com/material-outlined/48/000000/shopping-cart--v1.png" catchtap="addToCart" data-id="{{item.id}}"></image>
+      </view>
+
+      <view class="empty-tip" wx:if="{{products.length === 0}}">
+        <text>暂无商品</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

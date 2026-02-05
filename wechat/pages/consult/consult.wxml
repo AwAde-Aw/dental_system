@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="empty-box">
+    <image class="empty-icon" src="https://img.icons8.com/ios/150/cccccc/technical-support.png" mode="aspectFit"></image>
+    <text class="empty-text">请点击下方按钮联系客服</text>
+  </view>
+
+  <button class="contact-btn" open-type="contact">联系客服</button>
+</view>

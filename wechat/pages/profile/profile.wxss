@@ -1,0 +1,318 @@
+/* pages/profile/profile.wxss */
+.container {
+  padding: 0;
+  background-color: #f5f5f5;
+  padding-bottom: 50rpx;
+}
+
+.header {
+  width: 100%;
+  height: 800rpx; 
+  position: relative;
+  overflow: hidden;
+}
+.header-bg {
+  width: 100%;
+  height: 100%;
+}
+.header-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    rgba(0,0,0,0.4) 0%, 
+    rgba(0,0,0,0.1) 60%, 
+    rgba(245,245,245,0.8) 90%,
+    rgba(245,245,245,1) 100%
+  );
+}
+
+/* 用户信息框*/
+.user-info-box {
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(4px); 
+  border-radius: 20rpx;
+  padding: 14rpx;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;   
+}
+
+.avatar-box {
+  width: 80rpx;
+  height: 80rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20rpx;
+}
+.avatar {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  background-color: #eee;
+}
+
+.info-text {
+  display: flex;
+  flex-direction: column;
+}
+.nickname {
+  color: #fff;
+  font-size: 34rpx;   
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+.tip {
+  color: rgba(255,255,255,0.9);
+  font-size: 24rpx;
+}
+
+/* 2. 内容区*/
+.content-body {
+  position: relative;
+  top: -600rpx; 
+  padding: 0 30rpx;
+  z-index: 20;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.05);
+}
+
+/* 就诊人卡片 */
+.patient-card {
+  min-height: 150rpx;
+  position: relative;
+}
+
+/* 就诊人信息条 */
+.patient-header-bar {
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx; 
+}
+.bar-text {
+  color: #fff;
+  font-size: 26rpx;
+}
+.bar-actions {
+  display: flex;
+  align-items: center;
+}
+.bar-action {
+  color: #fff;
+  font-size: 26rpx;
+}
+.bar-divider {
+  color: rgba(255,255,255,0.5);
+  margin: 0 16rpx;
+  font-size: 24rpx;
+}
+
+.add-patient-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20rpx 0;
+  padding-left: 20rpx;
+}
+.plus-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 2rpx solid #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 60rpx;
+  color: #bbb;
+  margin-bottom: 20rpx;
+  background-color: #f9f9f9;
+}
+.add-text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+/* 浮动橙色标签 */
+.floating-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background: #ff6b00;
+  color: #fff;
+  font-size: 24rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 8rpx;
+  z-index: 5;
+}
+
+/* 就诊人展示区 */
+.patient-display {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx 20rpx 20rpx;
+}
+.patient-big-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+  background: #eee;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.1);
+}
+.patient-info {
+  display: flex;
+  flex-direction: column;
+}
+.patient-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+.patient-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+.card-more {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* Grid */
+.icon-grid {
+  display: flex;
+  justify-content: space-between;
+}
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%; 
+}
+.grid-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 16rpx;
+}
+.grid-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 切换就诊人弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+}
+.modal-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 30rpx 30rpx 0 0;
+  z-index: 101;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+.modal-close {
+  font-size: 48rpx;
+  color: #999;
+  line-height: 1;
+}
+.modal-body {
+  padding: 20rpx 30rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* 就诊人列表项 */
+.patient-list-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.list-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  background: #eee;
+}
+.list-info {
+  flex: 1;
+}
+.list-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.list-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 16rpx;
+}
+.list-tag {
+  font-size: 20rpx;
+  background: #fff7e6;
+  color: #fa8c16;
+  border: 1rpx solid #ffd591;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+.list-medical {
+  font-size: 24rpx;
+  color: #999;
+}
+.list-selected {
+  font-size: 26rpx;
+  color: #999;
+}

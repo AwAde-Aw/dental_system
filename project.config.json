@@ -1,0 +1,11 @@
+{
+    "miniprogramRoot": "wechat/",
+    "projectname": "oral-appointment",
+    "description": "口腔牙科预约系统",
+    "appid": "wx1234567890abcdef",
+    "setting": {
+        "es6": true,
+        "enhance": true
+    },
+    "compileType": "miniprogram"
+}

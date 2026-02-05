@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 医生信息卡片 -->
+  <view class="doctor-card">
+    <image class="avatar" src="{{doctor.avatar || '/images/tab_profile.png'}}" mode="aspectFill"></image>
+    <view class="doctor-info">
+      <text class="doctor-name">{{doctor.name}}</text>
+      <text class="doctor-title">{{doctor.title}}</text>
+    </view>
+  </view>
+
+  <!-- 预约信息 -->
+  <view class="info-card">
+    <view class="info-row">
+      <text class="info-label">就诊门店</text>
+      <text class="info-value">{{clinic.name || '杭州钱塘牙科医院'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">就诊科室</text>
+      <text class="info-value">{{doctor.dept_name || ''}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">就诊时间</text>
+      <text class="info-value">{{workDate}} {{timeTypeText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{clinic.address}}">
+      <text class="info-label">门诊地址</text>
+      <text class="info-value address">{{clinic.address}}</text>
+    </view>
+  </view>
+
+  <!-- 选择就诊人 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">就诊人</text>
+      <text class="add-btn" bindtap="goToAddPatient">+ 添加</text>
+    </view>
+    <view class="patient-list">
+      <view 
+        class="patient-item {{selectedPatientId === item.id ? 'selected' : ''}}"
+        wx:for="{{patients}}" 
+        wx:key="id"
+        bindtap="selectPatient"
+        data-id="{{item.id}}"
+      >
+        <view class="patient-info">
+          <text class="patient-name">{{item.name}}</text>
+          <text class="patient-relation">{{item.relation}}</text>
+        </view>
+        <text class="patient-phone">{{item.phone}}</text>
+        <view class="check-icon" wx:if="{{selectedPatientId === item.id}}">✓</view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:if="{{patients.length === 0}}">
+      <text>请先添加就诊人</text>
+    </view>
+  </view>
+
+  <!-- 就诊诉求 -->
+  <view class="section">
+    <text class="section-title">就诊诉求</text>
+    <textarea class="desc-input" placeholder="请描述您的症状（选填）" bindinput="onDescInput" value="{{desc}}"></textarea>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section">
+    <view class="tips-header">
+      <text class="tips-icon">💝</text>
+      <text class="tips-title">温馨提示</text>
+    </view>
+    <view class="tips-content">
+      <text class="tips-subtitle">门店提示</text>
+      <text class="tips-text">预约后将有值班客服和您联系确认，请保持电话畅通。感谢您的信赖！</text>
+    </view>
+  </view>
+
+  <!-- 最终提示 -->
+  <view class="final-tip">
+    <text>最终就诊时间，请以门店安排为准</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button class="submit-btn" bindtap="submitAppointment">提交预约</button>
+  </view>
+</view>

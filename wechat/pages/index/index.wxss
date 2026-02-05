@@ -1,0 +1,183 @@
+/* 首页样式 */
+.container {
+  padding: 0;
+  background-color: #fff;
+}
+
+/* 1. 轮播图 */
+.banner {
+  width: 100%;
+  height: 420rpx;
+}
+.banner image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 2. 核心入口卡片 */
+.action-card-box {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+  margin-top: -20rpx;
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.action-card {
+  width: 48%; /* 两个并排 */
+  height: 160rpx;
+  border-radius: 12rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.1);
+}
+
+/* 蓝色渐变 */
+.blue-card {
+  background: linear-gradient(135deg, #6ec0ff, #3ca9fc);
+}
+/* 浅青色渐变 */
+.cyan-card {
+  background: linear-gradient(135deg, #81dbe9, #5bc0de);
+}
+
+.text-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+.subtitle {
+  color: rgba(255,255,255,0.9);
+  font-size: 22rpx;
+  margin-top: 8rpx;
+}
+.action-icon {
+  width: 80rpx;
+  height: 80rpx;
+  opacity: 0.9;
+}
+
+/* 3. 通用板块样式 */
+.section {
+  padding: 0 30rpx;
+  margin-bottom: 40rpx;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+.blue-line {
+  width: 8rpx;
+  height: 32rpx;
+  background-color: #3ca9fc;
+  margin-right: 12rpx;
+  border-radius: 4rpx;
+}
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 九宫格 */
+.grid-box {
+  display: flex;
+  flex-wrap: wrap;
+}
+.grid-item {
+  width: 33.33%; /* 三列 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+.grid-icon {
+  width: 90rpx;
+  height: 90rpx;
+  margin-bottom: 12rpx;
+ 
+  border-radius: 50%;
+}
+.grid-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 动态大图 */
+.news-banner {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  position: relative;
+}
+.news-img {
+  width: 100%;
+  height: 100%;
+}
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80rpx;
+  height: 80rpx;
+  background: rgba(0,0,0,0.5);
+  border-radius: 50%;
+  color: #fff;
+  text-align: center;
+  line-height: 80rpx;
+  font-size: 30rpx;
+}
+
+/* 地址 */
+.address-box {
+  padding: 0rpx;
+}
+.address-title {
+  font-size: 30rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 6rpx;
+}
+.address-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.action-icon-text {
+  font-size: 60rpx;
+  opacity: 0.9;
+}
+
+/* 视频组件 */
+.video-box {
+  width: 100%;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.intro-video {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 12rpx;
+}
+
+
+.action-icon-img {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 20rpx;
+}

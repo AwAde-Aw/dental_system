@@ -1,0 +1,16 @@
+#!/usr/bin/env python
+"""Django 管理脚本"""
+import os
+import sys
+
+def main():
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+    from django.core.management import execute_from_command_line
+    
+    if len(sys.argv) == 1:
+        sys.argv.append('runserver')
+    
+    execute_from_command_line(sys.argv)
+
+if __name__ == '__main__':
+    main()

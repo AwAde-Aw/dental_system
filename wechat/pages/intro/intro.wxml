@@ -1,0 +1,79 @@
+<!--pages/intro/intro.wxml-->
+<view class="container">
+  
+  <view class="video-box">
+    <video 
+      class="my-video" 
+      src="{{videoUrl}}" 
+      poster="{{videoPoster}}"
+      controls="{{true}}"
+    ></video>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="blue-line"></view>
+      <text class="section-title">医师团队</text>
+    </view>
+    <view class="doctor-grid">
+      <image 
+        class="doctor-img-card" 
+        wx:for="{{doctors}}" 
+        wx:key="id" 
+        src="{{item.image}}" 
+        mode="widthFix"
+        bindtap="previewDoctorDetail"
+        data-src="{{item.detail}}"
+      ></image>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="blue-line"></view>
+      <text class="section-title">医院荣誉</text>
+    </view>
+    <scroll-view class="honor-scroll" scroll-x="{{true}}">
+      <view class="honor-list">
+        <image 
+          class="honor-img" 
+          wx:for="{{honors}}" 
+          wx:key="id" 
+          src="{{item.image}}"
+          mode="aspectFill"
+          bindtap="previewImage"
+          data-src="{{item.image}}"
+        ></image>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <view class="blue-line"></view>
+      <text class="section-title">集团简介</text>
+    </view>
+    <view class="group-intro">
+      <image 
+        class="group-img" 
+        src="{{groupIntroImage}}" 
+        mode="widthFix"
+        bindtap="previewImage"
+        data-src="{{groupIntroImage}}"
+      ></image>
+    </view>
+  </view>
+
+  <view style="height: 120rpx;"></view>
+
+  <!-- 悬浮按钮 -->
+  <view class="floating-box">
+    <button class="chat-btn" open-type="contact">
+      <image class="chat-icon" src="/images/float_chat.png"></image>
+    </button>
+    <view class="phone-btn" bindtap="makePhoneCall">
+      <image class="phone-icon" src="/images/float_call.png"></image>
+    </view>
+  </view>
+
+</view>

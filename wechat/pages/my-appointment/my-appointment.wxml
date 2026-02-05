@@ -1,0 +1,43 @@
+<view class="container">
+  <!-- 状态筛选 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-status="all">全部</view>
+    <view class="tab-item {{currentTab === '0' ? 'active' : ''}}" bindtap="switchTab" data-status="0">待就诊</view>
+    <view class="tab-item {{currentTab === '1' ? 'active' : ''}}" bindtap="switchTab" data-status="1">已完成</view>
+    <view class="tab-item {{currentTab === '2' ? 'active' : ''}}" bindtap="switchTab" data-status="2">已取消</view>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="list-container">
+    <view class="appointment-card" wx:for="{{appointments}}" wx:key="order_id">
+      <view class="card-header">
+        <text class="doctor-name">{{item.doctor_name}}</text>
+        <text class="dept-name">{{item.dept_name}}</text>
+        <text class="status status-{{item.status}}">{{item.status_text}}</text>
+      </view>
+      
+      <view class="card-body">
+        <view class="info-row">
+          <text class="label">就诊时间：</text>
+          <text class="value">{{item.time_info}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">就诊人：</text>
+          <text class="value">{{item.patient_name}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">下单时间：</text>
+          <text class="value">{{item.create_time}}</text>
+        </view>
+      </view>
+
+      <view class="card-footer" wx:if="{{item.status === 0}}">
+        <button class="cancel-btn" bindtap="cancelAppointment" data-id="{{item.order_id}}">取消预约</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{appointments.length === 0}}">
+    <text>暂无预约记录</text>
+  </view>
+</view>
