@@ -27,6 +27,12 @@
   color: #999;
 }
 
+.empty-sub {
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}
+
 .contact-btn {
   background: #ff6b00;
   color: #fff;

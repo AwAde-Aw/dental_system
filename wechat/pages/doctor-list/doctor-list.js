@@ -37,8 +37,8 @@ Page({
             date.setDate(today.getDate() + i)
 
             // 转换为 1-7 (周一=1 ... 周日=7)
-            let weekday = date.getDay()  
-            weekday = weekday === 0 ? 7 : weekday  
+            let weekday = date.getDay()
+            weekday = weekday === 0 ? 7 : weekday
 
             dateList.push({
                 date: this.formatDate(date),
@@ -92,7 +92,7 @@ Page({
                     // 保存完整的周排班模板
                     doctors[idx].weekSchedules = res.data
                 })
-                .catch(() => {})
+                .catch(() => { })
                 .finally(() => {
                     completed++
                     if (completed === doctors.length) {
@@ -110,13 +110,21 @@ Page({
     // 根据当前选中日期匹配排班
     matchSchedulesToDate() {
         const selectedDate = this.data.dateList[this.data.selectedDateIndex]
-        const targetWeekday = selectedDate.weekday  // 1-7
 
         const doctors = this.data.doctors.map(doc => {
-            const schedules = doc.weekSchedules || []
-            // 找匹配的排班
-            doc.schedule_am = schedules.find(s => s.weekday === targetWeekday && s.time_type === 1)
-            doc.schedule_pm = schedules.find(s => s.weekday === targetWeekday && s.time_type === 2)
+            const weekCalendar = doc.weekSchedules || []
+
+            // 【核心修改】在新接口返回的日历数组中，通过“日期字符串”查找
+            // weekCalendar格式: [{ date: '2026-02-05', schedules: [...] }, ...]
+            const dayInfo = weekCalendar.find(d => d.date === selectedDate.date)
+
+            if (dayInfo && dayInfo.schedules) {
+                doc.schedule_am = dayInfo.schedules.find(s => s.time_type === 1)
+                doc.schedule_pm = dayInfo.schedules.find(s => s.time_type === 2)
+            } else {
+                doc.schedule_am = null
+                doc.schedule_pm = null
+            }
             return doc
         })
 

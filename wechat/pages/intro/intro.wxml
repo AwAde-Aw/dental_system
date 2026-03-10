@@ -22,8 +22,9 @@
         wx:key="id" 
         src="{{item.image}}" 
         mode="widthFix"
-        bindtap="previewDoctorDetail"
-        data-src="{{item.detail}}"
+        bindtap="openDoctorPoster"
+        data-name="{{item.name}}"
+        data-poster="{{item.poster}}"
       ></image>
     </view>
   </view>

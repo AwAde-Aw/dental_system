@@ -29,15 +29,15 @@ Page({
     loadDepartments() {
         // 固定诊疗项目数据
         const serviceList = [
-            { id: 1, name: '儿童齿科', icon: app.globalData.serverUrl + '/static/images/icon_kids.png' },
-            { id: 2, name: '牙齿矫正', icon: app.globalData.serverUrl + '/static/images/icon_ortho.png' },
-            { id: 3, name: '口腔种植', icon: app.globalData.serverUrl + '/static/images/icon_implant.png' },
-            { id: 4, name: '牙周治疗', icon: app.globalData.serverUrl + '/static/images/icon_perio.png' },
-            { id: 5, name: '牙齿美白', icon: app.globalData.serverUrl + '/static/images/icon_white.png' },
-            { id: 6, name: '美学修复', icon: app.globalData.serverUrl + '/static/images/icon_beauty.png' },
-            { id: 7, name: '舒适补牙', icon: app.globalData.serverUrl + '/static/images/icon_fill.png' },
-            { id: 8, name: '舒适拔牙', icon: app.globalData.serverUrl + '/static/images/icon_pull.png' },
-            { id: 9, name: '口腔检查', icon: app.globalData.serverUrl + '/static/images/icon_check.png' }
+            { id: 1, name: '儿童齿科', keyword: '儿童', icon: app.globalData.serverUrl + '/static/images/icon_kids.png' },
+            { id: 2, name: '牙齿矫正', keyword: '矫正', icon: app.globalData.serverUrl + '/static/images/icon_ortho.png' },
+            { id: 3, name: '口腔种植', keyword: '种植', icon: app.globalData.serverUrl + '/static/images/icon_implant.png' },
+            { id: 4, name: '牙周治疗', keyword: '洁牙', icon: app.globalData.serverUrl + '/static/images/icon_perio.png' },
+            { id: 5, name: '牙齿美白', keyword: '美白', icon: app.globalData.serverUrl + '/static/images/icon_white.png' },
+            { id: 6, name: '美学修复', keyword: '贴面', icon: app.globalData.serverUrl + '/static/images/icon_beauty.png' },
+            { id: 7, name: '舒适补牙', keyword: '补牙', icon: app.globalData.serverUrl + '/static/images/icon_fill.png' },
+            { id: 8, name: '舒适拔牙', keyword: '拔牙', icon: app.globalData.serverUrl + '/static/images/icon_pull.png' },
+            { id: 9, name: '口腔检查', keyword: '检查', icon: app.globalData.serverUrl + '/static/images/icon_check.png' }
         ]
         this.setData({ serviceList })
     },
@@ -62,8 +62,11 @@ Page({
         wx.navigateTo({ url: '/pages/consult/consult' })
     },
 
-    goToDoctorList(e) {
-        const deptId = e.currentTarget.dataset.deptid
-        wx.navigateTo({ url: '/pages/doctor-list/doctor-list?dept_id=' + deptId })
+    goToProductList(e) {
+        const keyword = e.currentTarget.dataset.keyword
+        const title = e.currentTarget.dataset.title
+        wx.navigateTo({
+            url: `/pages/product-list/product-list?keyword=${encodeURIComponent(keyword)}&title=${encodeURIComponent(title)}`
+        })
     }
 })

@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="sort-bar">
+    <view class="sort-item {{sortType === 'default' ? 'active' : ''}}" data-type="default" bindtap="switchSort">综合</view>
+    <view class="sort-item {{sortType === 'sales' ? 'active' : ''}}" data-type="sales" bindtap="switchSort">销量</view>
+    <view class="sort-item {{sortType === 'price' ? 'active' : ''}}" data-type="price" bindtap="switchSort">
+      价格{{sortType === 'price' ? (priceOrder === 'asc' ? '↑' : '↓') : ''}}
+    </view>
+  </view>
+
+  <scroll-view class="list-scroll" scroll-y="{{true}}">
+    <view class="product-grid">
+      <view class="product-card" wx:for="{{displayProducts}}" wx:key="id" bindtap="goToProductDetail" data-id="{{item.id}}">
+        <image class="product-img" src="{{item.cover_img}}" mode="aspectFill"></image>
+        <view class="product-name">{{item.name}}</view>
+        <view class="price-row">
+          <view class="price-left">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price" wx:if="{{item.original_price}}">¥{{item.original_price}}</text>
+          </view>
+          <image class="cart-btn-img" src="https://img.icons8.com/material-outlined/48/000000/shopping-cart--v1.png" catchtap="addToCart" data-id="{{item.id}}"></image>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{!loading && displayProducts.length === 0}}">
+      <text>暂无相关商品</text>
+    </view>
+  </scroll-view>
+</view>

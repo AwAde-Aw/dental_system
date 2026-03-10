@@ -115,7 +115,7 @@
           <image class="grid-icon" src="https://img.icons8.com/dusk/64/000000/gift.png"></image>
           <text class="grid-text">我的活动</text>
         </view>
-        <view class="grid-item">
+        <view class="grid-item" bindtap="goToAddressManage">
           <image class="grid-icon" src="https://img.icons8.com/dusk/64/000000/map-pin.png"></image>
           <text class="grid-text">地址管理</text>
         </view>
@@ -134,14 +134,14 @@
       <text class="modal-close" bindtap="closeSwitchModal">×</text>
     </view>
     <view class="modal-body">
-      <view class="patient-list-item" wx:for="{{patients}}" wx:key="medicalId" bindtap="selectPatient" data-index="{{index}}">
+      <view class="patient-list-item" wx:for="{{patients}}" wx:key="medical_id" bindtap="selectPatient" data-index="{{index}}">
         <image class="list-avatar" src="https://img.icons8.com/ios-filled/50/999999/user-male-circle.png"></image>
         <view class="list-info">
           <view class="list-name-row">
             <text class="list-name">{{item.name}}</text>
             <text class="list-tag" wx:if="{{item.relation === '本人'}}">本人</text>
           </view>
-          <text class="list-medical">病历号：{{item.medicalId}}</text>
+          <text class="list-medical">病历号：{{item.medical_id}}</text>
         </view>
         <text class="list-selected" wx:if="{{currentPatientIndex === index}}">已选</text>
       </view>

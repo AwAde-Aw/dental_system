@@ -1,4 +1,5 @@
 const app = getApp()
+const request = require('../../utils/request')
 
 Page({
     data: {
@@ -17,36 +18,28 @@ Page({
     },
 
     loadCategories() {
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/categories',
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const allCategories = res.data.data
-                    // 一级分类
-                    const mainCategories = allCategories.filter(c => c.parent_id === 0)
-                    this.setData({ categories: mainCategories })
+        request.get('/shop/categories')
+            .then((res) => {
+                const allCategories = res.data
+                // 一级分类
+                const mainCategories = allCategories.filter(c => c.parent_id === 0)
+                this.setData({ categories: mainCategories })
 
-                    if (mainCategories.length > 0) {
-                        this.selectCategory({ currentTarget: { dataset: { id: mainCategories[0].id } } })
-                    }
+                if (mainCategories.length > 0) {
+                    this.selectCategory({ currentTarget: { dataset: { id: mainCategories[0].id } } })
                 }
-            }
-        })
+            })
     },
 
     loadRecommendProducts() {
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/recommend',
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const products = res.data.data.map(p => ({
-                        ...p,
-                        cover_img: app.globalData.serverUrl + p.cover_img
-                    }))
-                    this.setData({ recommendProducts: products })
-                }
-            }
-        })
+        request.get('/shop/recommend')
+            .then((res) => {
+                const products = res.data.map(p => ({
+                    ...p,
+                    cover_img: app.globalData.serverUrl + p.cover_img
+                }))
+                this.setData({ recommendProducts: products })
+            })
     },
 
     selectCategory(e) {
@@ -54,25 +47,21 @@ Page({
         this.setData({ currentCategory: categoryId, currentSubCategory: 0 })
 
         // 加载二级分类
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/categories',
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const subCategories = res.data.data.filter(c => c.parent_id === categoryId)
-                    this.setData({ subCategories })
+        request.get('/shop/categories')
+            .then((res) => {
+                const subCategories = res.data.filter(c => c.parent_id === categoryId)
+                this.setData({ subCategories })
 
-                    if (subCategories.length > 0) {
-                        // 自动选中第一个二级分类
-                        const firstSubId = subCategories[0].id
-                        this.setData({ currentSubCategory: firstSubId })
-                        this.loadProducts(firstSubId)
-                    } else {
-                        // 无二级分类，加载一级分类商品
-                        this.loadProducts(categoryId)
-                    }
+                if (subCategories.length > 0) {
+                    // 自动选中第一个二级分类
+                    const firstSubId = subCategories[0].id
+                    this.setData({ currentSubCategory: firstSubId })
+                    this.loadProducts(firstSubId)
+                } else {
+                    // 无二级分类，加载一级分类商品
+                    this.loadProducts(categoryId)
                 }
-            }
-        })
+            })
     },
 
     selectSubCategory(e) {
@@ -82,19 +71,14 @@ Page({
     },
 
     loadProducts(categoryId) {
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/products',
-            data: { category_id: categoryId },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const products = res.data.data.map(p => ({
-                        ...p,
-                        cover_img: app.globalData.serverUrl + p.cover_img
-                    }))
-                    this.setData({ products })
-                }
-            }
-        })
+        request.get('/shop/products', { category_id: categoryId })
+            .then((res) => {
+                const products = res.data.map(p => ({
+                    ...p,
+                    cover_img: app.globalData.serverUrl + p.cover_img
+                }))
+                this.setData({ products })
+            })
     },
 
     onSearchInput(e) {
@@ -105,19 +89,14 @@ Page({
         const keyword = this.data.keyword
         if (!keyword) return
 
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/products',
-            data: { keyword },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const products = res.data.data.map(p => ({
-                        ...p,
-                        cover_img: app.globalData.serverUrl + p.cover_img
-                    }))
-                    this.setData({ products })
-                }
-            }
-        })
+        request.get('/shop/products', { keyword })
+            .then((res) => {
+                const products = res.data.map(p => ({
+                    ...p,
+                    cover_img: app.globalData.serverUrl + p.cover_img
+                }))
+                this.setData({ products })
+            })
     },
 
     goToProductDetail(e) {
@@ -134,17 +113,9 @@ Page({
             return
         }
 
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/cart/add',
-            method: 'POST',
-            data: { openid, product_id: productId, quantity: 1 },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    wx.showToast({ title: '已加入购物车', icon: 'success' })
-                } else {
-                    wx.showToast({ title: res.data.message, icon: 'none' })
-                }
-            }
-        })
+        request.post('/shop/cart/add', { openid, product_id: productId, quantity: 1 })
+            .then(() => {
+                wx.showToast({ title: '已加入购物车', icon: 'success' })
+            })
     }
 })

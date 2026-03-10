@@ -78,17 +78,22 @@ def get_intro_content(request):
     doctor_team = []
     for item in doctor_team_qs:
         detail_url = ''
+        poster_url = ''
         if item.extra_json:
             try:
                 extra = json.loads(item.extra_json)
                 detail_url = extra.get('detail_url', '')
+                poster_url = extra.get('poster_url', '')
             except json.JSONDecodeError:
                 detail_url = ''
+                poster_url = ''
+        final_poster_url = poster_url or detail_url or item.resource_url
         doctor_team.append({
             'id': item.id,
             'name': item.name,
             'image_url': item.resource_url,
             'detail_url': detail_url or item.resource_url,
+            'poster_url': final_poster_url,
         })
 
     honors = [{'id': item.id, 'image_url': item.resource_url} for item in honors_qs]

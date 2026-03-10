@@ -19,12 +19,18 @@ Page({
             .then((res) => {
                 const data = res.data || {}
                 const withPrefix = (url) => (url ? app.globalData.serverUrl + url : '')
+                const buildPosterPath = (item) => {
+                    if (item.poster_url) return item.poster_url
+                    const base = item.image_url || item.detail_url || ''
+                    if (!base) return ''
+                    return base.replace(/(\.[a-zA-Z0-9]+)$/, '_poster$1')
+                }
 
                 const doctors = (data.doctor_team || []).map(item => ({
                     id: item.id,
                     name: item.name || '',
                     image: withPrefix(item.image_url),
-                    detail: withPrefix(item.detail_url || item.image_url),
+                    poster: withPrefix(buildPosterPath(item) || item.detail_url || item.image_url),
                 }))
 
                 const honors = (data.honors || []).map(item => ({
@@ -48,13 +54,13 @@ Page({
         })
     },
 
-    // 医师卡片点击后预览详情图（一张）
-    previewDoctorDetail(e) {
-        const src = e.currentTarget.dataset.src
-        if (!src) return
-        wx.previewImage({
-            urls: [src],
-            current: src,
+    // 医师卡片点击后跳转海报页（不放大预览）
+    openDoctorPoster(e) {
+        const name = e.currentTarget.dataset.name || ''
+        const poster = e.currentTarget.dataset.poster || ''
+        if (!poster) return
+        wx.navigateTo({
+            url: `/pages/doctor-poster/doctor-poster?name=${encodeURIComponent(name)}&poster=${encodeURIComponent(poster)}`,
         })
     },
 

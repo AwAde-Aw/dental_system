@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from api.utils import ok, fail, login_check
 from api.models import Appointment, Schedule, User, Patient
+from api.security import encrypt_text, decrypt_text
 
 
 @csrf_exempt
@@ -61,7 +62,7 @@ def submit(request):
         schedule=schedule,
         appoint_date=appoint_date,  # 保存日期
         patient_name=patient.name,
-        patient_phone=patient.phone,
+        patient_phone=encrypt_text(decrypt_text(patient.phone)),
         desc=desc,
     )
     

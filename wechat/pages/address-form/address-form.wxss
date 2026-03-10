@@ -1,0 +1,63 @@
+.container {
+  min-height: 100vh;
+  background: #f6f7fb;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.field {
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #f0f2f5;
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.label {
+  display: block;
+  font-size: 26rpx;
+  color: #86909c;
+  margin-bottom: 10rpx;
+}
+
+.input {
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 130rpx;
+  font-size: 30rpx;
+  color: #1f2329;
+}
+
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switch-row .label {
+  margin-bottom: 0;
+}
+
+.footer {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 32rpx;
+}
+
+.save-btn {
+  background: #ff7d00;
+  color: #fff;
+  border-radius: 999rpx;
+}

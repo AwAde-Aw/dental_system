@@ -1,0 +1,30 @@
+<view class="container">
+  <block wx:if="{{addresses.length > 0}}">
+    <view class="address-card" wx:for="{{addresses}}" wx:key="id">
+      <view class="address-top">
+        <view class="name-phone">
+          <text class="name">{{item.receiver_name}}</text>
+          <text class="phone">{{item.phone}}</text>
+        </view>
+        <view class="tags">
+          <text class="tag default" wx:if="{{item.is_default}}">默认</text>
+          <text class="tag" wx:if="{{item.tag}}">{{item.tag}}</text>
+        </view>
+      </view>
+      <view class="address-content">{{item.full_address}}</view>
+      <view class="address-actions">
+        <text class="action" bindtap="setDefault" data-id="{{item.id}}">设为默认</text>
+        <text class="action" bindtap="editAddress" data-id="{{item.id}}">编辑</text>
+        <text class="action danger" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:else>
+    <text class="empty-text">暂无地址，请先添加</text>
+  </view>
+
+  <view class="footer">
+    <button class="add-btn" bindtap="createAddress">新增地址</button>
+  </view>
+</view>

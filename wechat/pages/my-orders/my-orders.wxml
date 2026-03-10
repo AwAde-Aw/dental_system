@@ -37,12 +37,12 @@
 
         <!-- 已完成: 申请售后 -->
         <block wx:if="{{item.status === 2}}">
-           <button class="btn btn-default" catchtap="refundOrder" data-id="{{item.id}}">申请售后</button>
+           <button class="btn btn-default btn-after-sale" catchtap="refundOrder" data-id="{{item.id}}">申请售后</button>
         </block>
 
          <!-- 售后中 -->
          <block wx:if="{{item.status === 4}}">
-           <button class="btn btn-default">售后处理中</button>
+           <button class="btn btn-default btn-after-sale">售后处理中</button>
          </block>
       </view>
     </view>

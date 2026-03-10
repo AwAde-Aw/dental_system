@@ -1,4 +1,5 @@
 const app = getApp()
+const request = require('../../utils/request')
 
 Page({
     data: {
@@ -10,6 +11,14 @@ Page({
             2: '已完成',
             3: '已取消',
             4: '售后中'
+        }
+    },
+
+    onLoad(options) {
+        const status = options && options.status !== undefined ? String(options.status) : 'all'
+        const allowedStatus = ['all', '0', '1', '2', '3', '4']
+        if (allowedStatus.includes(status)) {
+            this.setData({ currentTab: status })
         }
     },
 
@@ -27,44 +36,35 @@ Page({
         const openid = wx.getStorageSync('openid')
         if (!openid) return
 
-        let url = app.globalData.baseUrl + '/shop/order/list?openid=' + openid
+        const params = { openid }
         if (this.data.currentTab !== 'all') {
-            url += '&status=' + this.data.currentTab
+            params.status = this.data.currentTab
         }
 
-        wx.request({
-            url,
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const orders = res.data.data.map(item => ({
-                        ...item,
-                        status_text: this.data.statusMap[item.status]
-                    }))
-                    this.setData({ orders })
-                }
-            }
-        })
+        request.get('/shop/order/list', params)
+            .then((res) => {
+                const orders = res.data.map(item => ({
+                    ...item,
+                    status_text: this.data.statusMap[item.status]
+                }))
+                this.setData({ orders })
+            })
     },
 
     goToDetail(e) {
-        // 暂无详情页
+        const orderId = e.currentTarget.dataset.id
+        wx.navigateTo({ url: '/pages/my-order-detail/my-order-detail?id=' + orderId })
     },
 
     // 模拟操作：修改订单状态
     updateOrderStatus(orderId, status, successMsg) {
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/order/admin_update_status',
-            method: 'POST',
-            data: { order_id: orderId, status: status },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    wx.showToast({ title: successMsg, icon: 'success' })
-                    setTimeout(() => {
-                        this.loadOrders()
-                    }, 500)
-                }
-            }
-        })
+        request.post('/shop/order/admin_update_status', { order_id: orderId, status: status })
+            .then(() => {
+                wx.showToast({ title: successMsg, icon: 'success' })
+                setTimeout(() => {
+                    this.loadOrders()
+                }, 500)
+            })
     },
 
     payOrder(e) {
@@ -108,17 +108,11 @@ Page({
             content: '确定取消订单？',
             success: (res) => {
                 if (res.confirm) {
-                    wx.request({
-                        url: app.globalData.baseUrl + '/shop/order/cancel',
-                        method: 'POST',
-                        data: { order_id: orderId },
-                        success: (res) => {
-                            if (res.data.code === 200) {
-                                wx.showToast({ title: '已取消', icon: 'success' })
-                                this.loadOrders()
-                            }
-                        }
-                    })
+                    request.post('/shop/order/cancel', { order_id: orderId })
+                        .then(() => {
+                            wx.showToast({ title: '已取消', icon: 'success' })
+                            this.loadOrders()
+                        })
                 }
             }
         })

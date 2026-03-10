@@ -1,4 +1,6 @@
-// pages/profile/profile.js
+const app = getApp()
+const request = require('../../utils/request')
+
 Page({
     data: {
         hasUserInfo: false,
@@ -9,17 +11,15 @@ Page({
     },
 
     onShow() {
-        // 每次显示页面时检查登录状态
+        // 1. 检查用户登录信息
         const userInfo = wx.getStorageSync('userInfo')
-        const patients = wx.getStorageSync('patients') || []
-        const currentPatientIndex = wx.getStorageSync('currentPatientIndex') || 0
         if (userInfo) {
             this.setData({
                 hasUserInfo: true,
-                userInfo: userInfo,
-                patients: patients,
-                currentPatientIndex: currentPatientIndex
+                userInfo: userInfo
             })
+            // 2. 实时获取就诊人列表
+            this.loadPatients()
         } else {
             this.setData({
                 hasUserInfo: false,
@@ -28,6 +28,33 @@ Page({
                 currentPatientIndex: 0
             })
         }
+    },
+
+    loadPatients() {
+        request.get('/patient/list')
+            .then(res => {
+                const patients = res.data || []
+                this.setData({ patients })
+
+                // 更新缓存（可选，保持兼容）
+                wx.setStorageSync('patients', patients)
+
+                // 智能选择默认展示的就诊人
+                // 优先选默认就诊人，否则选第一个
+                let index = 0
+                if (patients.length > 0) {
+                    const defaultIndex = patients.findIndex(p => p.is_default)
+                    if (defaultIndex !== -1) {
+                        index = defaultIndex
+                    }
+                }
+
+                // 如果之前有过手动选择（存了index），且范围合法，也可以保持
+                // 但为了避免错位，这里简化为“总是显示默认就诊人”更稳妥
+                // 或者我们可以存 selectedPatientId 而不是 index
+
+                this.setData({ currentPatientIndex: index })
+            })
     },
 
     // 点击登录/注册区域
@@ -48,6 +75,16 @@ Page({
     goToMyAppointment() {
         wx.navigateTo({
             url: '/pages/my-appointment/my-appointment',
+        })
+    },
+
+    goToAddressManage() {
+        if (!this.data.hasUserInfo) {
+            wx.navigateTo({ url: '/pages/auth/auth' })
+            return
+        }
+        wx.navigateTo({
+            url: '/pages/address/address',
         })
     },
 

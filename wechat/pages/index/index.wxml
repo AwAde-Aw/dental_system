@@ -34,7 +34,7 @@
     </view>
     
     <view class="grid-box">
-      <view class="grid-item" wx:for="{{serviceList}}" wx:key="id" bindtap="goToDoctorList" data-deptid="{{item.id}}">
+      <view class="grid-item" wx:for="{{serviceList}}" wx:key="id" bindtap="goToProductList" data-keyword="{{item.keyword}}" data-title="{{item.name}}">
         <image class="grid-icon" src="{{item.icon}}" mode="aspectFit"></image>
         <text class="grid-text">{{item.name}}</text>
       </view>

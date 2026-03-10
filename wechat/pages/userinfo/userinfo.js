@@ -1,5 +1,6 @@
 const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
 const app = getApp()
+const request = require('../../utils/request')
 
 Page({
     data: {
@@ -38,45 +39,36 @@ Page({
         wx.login({
             success: (res) => {
                 if (res.code) {
-                    wx.request({
-                        url: app.globalData.baseUrl + '/user/login',
-                        method: 'POST',
-                        data: {
-                            code: res.code,
-                            userInfo: {
+                    request.post('/user/login', {
+                        code: res.code,
+                        userInfo: {
+                            nickName: nickname,
+                            avatarUrl: avatarUrl,
+                            phone: phone
+                        }
+                    })
+                        .then((result) => {
+                            wx.hideLoading()
+                            const userData = result.data
+                            wx.setStorageSync('token', userData.token)
+                            if (userData.openid) {
+                                wx.setStorageSync('openid', userData.openid)
+                            }
+                            wx.setStorageSync('userInfo', {
+                                userId: userData.user_id,
                                 nickName: nickname,
                                 avatarUrl: avatarUrl,
                                 phone: phone
-                            }
-                        },
-                        success: (result) => {
-                            wx.hideLoading()
-                            if (result.data.code === 200) {
-                                const userData = result.data.data
-                                wx.setStorageSync('token', userData.token)
-                                if (userData.openid) {
-                                    wx.setStorageSync('openid', userData.openid)
-                                }
-                                wx.setStorageSync('userInfo', {
-                                    userId: userData.user_id,
-                                    nickName: nickname,
-                                    avatarUrl: avatarUrl,
-                                    phone: phone
-                                })
+                            })
 
-                                wx.showToast({ title: '登录成功', icon: 'success' })
-                                setTimeout(() => {
-                                    wx.navigateBack({ delta: 2 })
-                                }, 1500)
-                            } else {
-                                wx.showToast({ title: result.data.msg, icon: 'none' })
-                            }
-                        },
-                        fail: () => {
+                            wx.showToast({ title: '登录成功', icon: 'success' })
+                            setTimeout(() => {
+                                wx.navigateBack({ delta: 2 })
+                            }, 1500)
+                        })
+                        .catch(() => {
                             wx.hideLoading()
-                            wx.showToast({ title: '网络错误', icon: 'none' })
-                        }
-                    })
+                        })
                 }
             }
         })

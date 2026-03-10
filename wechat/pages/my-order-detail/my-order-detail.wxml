@@ -1,0 +1,42 @@
+<view class="container" wx:if="{{order}}">
+  <view class="card">
+    <view class="row">
+      <text class="label">订单号</text>
+      <text class="value">{{order.id}}</text>
+    </view>
+    <view class="row">
+      <text class="label">状态</text>
+      <text class="value status">{{statusText}}</text>
+    </view>
+    <view class="row">
+      <text class="label">下单时间</text>
+      <text class="value">{{order.create_time}}</text>
+    </view>
+    <view class="row">
+      <text class="label">就诊人</text>
+      <text class="value">{{order.patient_name}} {{order.patient_phone}}</text>
+    </view>
+    <view class="row" wx:if="{{order.remark}}">
+      <text class="label">备注</text>
+      <text class="value">{{order.remark}}</text>
+    </view>
+    <view class="total">
+      <text>合计</text>
+      <text class="amount">¥{{order.total_amount}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">商品明细</view>
+  <view class="item" wx:for="{{items}}" wx:key="product_id">
+    <image class="item-img" src="{{item.cover_img}}" mode="aspectFill"></image>
+    <view class="item-info">
+      <text class="item-name">{{item.product_name}}</text>
+      <text class="item-meta">数量：{{item.quantity}}</text>
+    </view>
+    <text class="item-price">¥{{item.product_price}}</text>
+  </view>
+</view>
+
+<view class="empty" wx:else>
+  <text>订单不存在或已被删除</text>
+</view>

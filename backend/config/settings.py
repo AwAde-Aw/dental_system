@@ -83,3 +83,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # 微信小程序配置
 WECHAT_APPID = env.WECHAT_APPID
 WECHAT_SECRET = env.WECHAT_SECRET
+
+# AES 字段加密密钥
+AES_SECRET_KEY = getattr(env, 'AES_SECRET_KEY', '')

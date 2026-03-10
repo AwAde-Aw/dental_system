@@ -110,6 +110,20 @@
   border: 1rpx solid #ff6b00;
 }
 
+.btn-after-sale {
+  width: 220rpx;
+  height: 64rpx;
+  flex: 0 0 220rpx;
+  min-width: 0;
+  padding: 0 !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
 .empty-tip {
   text-align: center;
   padding: 100rpx;

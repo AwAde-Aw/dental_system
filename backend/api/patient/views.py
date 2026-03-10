@@ -7,6 +7,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 from api.utils import ok, fail, login_check
 from api.models import Patient, Clinic
+from api.security import encrypt_text, decrypt_text
 
 
 @require_GET
@@ -18,12 +19,14 @@ def get_list(request):
     
     data = []
     for p in patients:
+        plain_phone = decrypt_text(p.phone)
+        plain_medical_id = decrypt_text(p.medical_id)
         data.append({
             'id': p.id,
             'name': p.name,
-            'phone': p.phone[:3] + '****' + p.phone[-4:] if len(p.phone) == 11 else p.phone,
+            'phone': plain_phone[:3] + '****' + plain_phone[-4:] if len(plain_phone) == 11 else plain_phone,
             'relation': p.relation,
-            'medical_id': p.medical_id,
+            'medical_id': plain_medical_id,
             'clinic_name': p.clinic.name if p.clinic else '',
             'is_default': p.is_default,
         })
@@ -67,9 +70,9 @@ def create(request):
     patient = Patient.objects.create(
         user=user,
         name=name,
-        phone=phone,
+        phone=encrypt_text(phone),
         relation=relation,
-        medical_id=medical_id,
+        medical_id=encrypt_text(medical_id),
         clinic=clinic,
         is_default=is_first,
     )

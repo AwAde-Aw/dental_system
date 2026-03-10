@@ -1,0 +1,9 @@
+<view class="container">
+  <image
+    wx:if="{{poster}}"
+    class="poster-img"
+    src="{{poster}}"
+    mode="widthFix"
+  />
+  <view wx:else class="empty-text">暂无海报</view>
+</view>

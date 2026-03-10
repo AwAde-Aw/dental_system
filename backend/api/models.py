@@ -9,7 +9,7 @@ class User(models.Model):
     openid = models.CharField(max_length=64, unique=True)
     nickname = models.CharField(max_length=32, blank=True)
     avatar_url = models.CharField(max_length=255, blank=True)
-    phone = models.CharField(max_length=11, blank=True)
+    phone = models.CharField(max_length=255, blank=True)
     real_name = models.CharField(max_length=32, blank=True)
     register_time = models.DateTimeField(auto_now_add=True)
 
@@ -80,15 +80,33 @@ class Patient(models.Model):
     """就诊人表"""
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=32)
-    phone = models.CharField(max_length=11)
+    phone = models.CharField(max_length=255)
     relation = models.CharField(max_length=16)
-    medical_id = models.CharField(max_length=32, blank=True)
+    medical_id = models.CharField(max_length=255, blank=True)
     clinic = models.ForeignKey(Clinic, on_delete=models.SET_NULL, null=True, blank=True)
     is_default = models.BooleanField(default=False)
     create_time = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'patients'
+
+
+class Address(models.Model):
+    """用户地址表"""
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    receiver_name = models.CharField(max_length=32)
+    phone = models.CharField(max_length=255)
+    province = models.CharField(max_length=32, blank=True)
+    city = models.CharField(max_length=32, blank=True)
+    district = models.CharField(max_length=32, blank=True)
+    detail = models.CharField(max_length=255)
+    tag = models.CharField(max_length=16, blank=True)
+    is_default = models.BooleanField(default=False)
+    create_time = models.DateTimeField(auto_now_add=True)
+    update_time = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'addresses'
 
 
 class Appointment(models.Model):
@@ -100,7 +118,7 @@ class Appointment(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
     schedule = models.ForeignKey(Schedule, on_delete=models.CASCADE)
     patient_name = models.CharField(max_length=32)
-    patient_phone = models.CharField(max_length=11)
+    patient_phone = models.CharField(max_length=255)
     desc = models.TextField(blank=True)
     status = models.IntegerField(choices=STATUS_CHOICES, default=0)
     appoint_date = models.DateField(null=True)  # 具体的预约日期
@@ -109,30 +127,6 @@ class Appointment(models.Model):
 
     class Meta:
         db_table = 'appointments'
-
-
-class Comment(models.Model):
-    """评价表"""
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    doctor = models.ForeignKey(Doctor, on_delete=models.CASCADE)
-    order = models.ForeignKey(Appointment, on_delete=models.CASCADE)
-    score = models.IntegerField()
-    content = models.TextField(blank=True)
-    create_time = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        db_table = 'comments'
-
-
-class Consultation(models.Model):
-    """在线咨询表"""
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    content = models.TextField()
-    reply = models.TextField(blank=True)
-    reply_time = models.DateTimeField(null=True, blank=True)
-
-    class Meta:
-        db_table = 'consultations'
 
 
 class Banner(models.Model):
@@ -243,3 +237,5 @@ class OrderItem(models.Model):
 
     class Meta:
         db_table = 'order_items'
+
+

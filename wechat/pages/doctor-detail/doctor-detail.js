@@ -8,7 +8,8 @@ Page({
     scheduleGroups: [],
     showTimeModal: false,
     selectedSchedule: null,
-    selectedDate: null,
+    selectedDate: null,      // YYYY-MM-DD, 用于提交预约
+    selectedDateText: '',    // x月x日, 仅用于展示
     timeSlots: [],
     selectedSlotIndex: -1
   },
@@ -35,11 +36,13 @@ Page({
   loadSchedule(doctorId) {
     app.get('/doctor/schedule?doctor_id=' + doctorId).then(res => {
       const scheduleGroups = res.data.map(item => {
-        const parts = item.date.split('-')
+        const dateRaw = item.date
+        const parts = dateRaw.split('-')
         const dateStr = `${parseInt(parts[1])}月${parseInt(parts[2])}日`
         return {
           ...item,
-          date: dateStr,
+          date_raw: dateRaw,
+          date_text: dateStr,
           week: item.is_today ? '今天' : (item.is_tomorrow ? '明天' : item.weekday_text),
         }
       })
@@ -50,7 +53,7 @@ Page({
 
   // 点击预约按钮
   onBook(e) {
-    const { schedule, date } = e.currentTarget.dataset
+    const { schedule, dateRaw, dateText } = e.currentTarget.dataset
     if (!schedule || schedule.left_count <= 0) return
 
     const timeSlots = this.generateTimeSlots(schedule)
@@ -58,7 +61,8 @@ Page({
     this.setData({
       showTimeModal: true,
       selectedSchedule: schedule,
-      selectedDate: date,
+      selectedDate: dateRaw,
+      selectedDateText: dateText,
       timeSlots,
       selectedSlotIndex: -1
     })
@@ -106,10 +110,10 @@ Page({
     const doctor = this.data.doctor
     const schedule = this.data.selectedSchedule
     const slot = this.data.timeSlots[this.data.selectedSlotIndex]
-    const date = this.data.selectedDate
+    const dateRaw = this.data.selectedDate
 
     wx.navigateTo({
-      url: `/pages/appointment/appointment?schedule_id=${schedule.id}&doctor_id=${doctor.id}&doctor_name=${encodeURIComponent(doctor.name)}&work_date=${date}&time_type_text=${schedule.time_type === 1 ? '上午' : '下午'} ${slot.start}`
+      url: `/pages/appointment/appointment?schedule_id=${schedule.id}&doctor_id=${doctor.id}&doctor_name=${encodeURIComponent(doctor.name)}&work_date=${dateRaw}&time_type_text=${schedule.time_type === 1 ? '上午' : '下午'} ${slot.start}`
     })
     this.closeTimeModal()
   }

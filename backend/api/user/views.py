@@ -8,6 +8,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from api.utils import ok, fail
 from api.models import User
+from api.security import encrypt_text
 
 
 @csrf_exempt
@@ -52,7 +53,7 @@ def login(request):
         defaults={
             'nickname': user_info.get('nickName', ''),
             'avatar_url': user_info.get('avatarUrl', ''),
-            'phone': user_info.get('phone', ''),
+            'phone': encrypt_text(user_info.get('phone', '')),
         }
     )
     
@@ -62,7 +63,7 @@ def login(request):
         if user_info.get('avatarUrl'):
             user.avatar_url = user_info['avatarUrl']
         if user_info.get('phone'):
-            user.phone = user_info['phone']
+            user.phone = encrypt_text(user_info['phone'])
         user.save()
     
     token = f"token_{user.id}_{openid}"

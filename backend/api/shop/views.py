@@ -8,6 +8,7 @@ from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import csrf_exempt
 from api.utils import ok, fail
 from api.models import ProductCategory, Product, CartItem, Order, OrderItem, User, Patient
+from api.security import decrypt_text
 
 
 @require_GET
@@ -323,7 +324,7 @@ def get_order_detail(request, order_id):
         'remark': order.remark,
         'create_time': order.create_time.strftime('%Y-%m-%d %H:%M:%S'),
         'patient_name': order.patient.name,
-        'patient_phone': order.patient.phone,
+        'patient_phone': decrypt_text(order.patient.phone),
         'items': items_data
     }
     return ok(data)

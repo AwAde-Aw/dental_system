@@ -13,3 +13,6 @@ MYSQL_PORT = 3306
 MYSQL_USER = 'root'
 MYSQL_PASSWORD = ''
 MYSQL_DATABASE = 'dental_appointment'
+
+# AES 字段加密密钥（请在生产环境改成强随机字符串）
+AES_SECRET_KEY = 'change-me-aes-secret-key'

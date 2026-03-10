@@ -1,4 +1,5 @@
 const app = getApp()
+const request = require('../../utils/request')
 
 Page({
     data: {
@@ -19,21 +20,16 @@ Page({
             return
         }
 
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/cart/list',
-            data: { openid },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const cartItems = res.data.data.map(item => ({
-                        ...item,
-                        cover_img: app.globalData.serverUrl + item.cover_img,
-                        checked: true
-                    }))
-                    this.setData({ cartItems })
-                    this.updateTotal()
-                }
-            }
-        })
+        request.get('/shop/cart/list', { openid })
+            .then((res) => {
+                const cartItems = res.data.map(item => ({
+                    ...item,
+                    cover_img: app.globalData.serverUrl + item.cover_img,
+                    checked: true
+                }))
+                this.setData({ cartItems })
+                this.updateTotal()
+            })
     },
 
     toggleItem(e) {
@@ -83,18 +79,12 @@ Page({
             return
         }
 
-        wx.request({
-            url: app.globalData.baseUrl + '/shop/cart/update',
-            method: 'POST',
-            data: { cart_id: item.id, quantity: newQty },
-            success: (res) => {
-                if (res.data.code === 200) {
-                    const key = `cartItems[${index}].quantity`
-                    this.setData({ [key]: newQty })
-                    this.updateTotal()
-                }
-            }
-        })
+        request.post('/shop/cart/update', { cart_id: item.id, quantity: newQty })
+            .then(() => {
+                const key = `cartItems[${index}].quantity`
+                this.setData({ [key]: newQty })
+                this.updateTotal()
+            })
     },
 
     deleteItem(e) {
@@ -106,14 +96,10 @@ Page({
             content: '确定删除该商品吗？',
             success: (res) => {
                 if (res.confirm) {
-                    wx.request({
-                        url: app.globalData.baseUrl + '/shop/cart/remove',
-                        method: 'POST',
-                        data: { cart_id: item.id },
-                        success: () => {
+                    request.post('/shop/cart/remove', { cart_id: item.id })
+                        .then(() => {
                             this.loadCart()
-                        }
-                    })
+                        })
                 }
             }
         })

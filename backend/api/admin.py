@@ -2,12 +2,11 @@
 from django.contrib import admin
 from .models import (
     User,
+    Address,
     Department,
     Doctor,
     Schedule,
     Appointment,
-    Comment,
-    Consultation,
     Banner,
     SiteResource,
 )
@@ -35,9 +34,8 @@ class BannerAdmin(admin.ModelAdmin):
 
 # 其余模型按默认方式注册
 admin.site.register(User)
+admin.site.register(Address)
 admin.site.register(Department)
 admin.site.register(Doctor)
 admin.site.register(Schedule)
 admin.site.register(Appointment)
-admin.site.register(Comment)
-admin.site.register(Consultation)

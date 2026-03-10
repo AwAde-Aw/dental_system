@@ -28,7 +28,7 @@ MYSQL_CONFIG = {
 
 # ============================================================
 # SQL 建表语句 (严格按照 database_design.md)
-# 共 16 张表，按依赖顺序创建
+# 共 15 张表，按依赖顺序创建
 # ============================================================
 
 SQL_CREATE_DATABASE = f"""
@@ -46,17 +46,38 @@ SQL_CREATE_TABLES = [
         `openid` VARCHAR(64) NOT NULL COMMENT '微信唯一标识 (OpenID)',
         `nickname` VARCHAR(32) DEFAULT NULL COMMENT '微信昵称',
         `avatar_url` VARCHAR(255) DEFAULT NULL COMMENT '头像地址',
-        `phone` VARCHAR(11) DEFAULT NULL COMMENT '手机号',
+        `phone` VARCHAR(255) DEFAULT NULL COMMENT '手机号(密文)',
         `real_name` VARCHAR(32) DEFAULT NULL COMMENT '真实姓名',
         `register_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
         PRIMARY KEY (`id`),
         UNIQUE KEY `uk_openid` (`openid`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
     """,
+
+    # (2) 用户地址表 addresses
+    """
+    CREATE TABLE IF NOT EXISTS `addresses` (
+        `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+        `user_id` BIGINT NOT NULL COMMENT '外键 -> users.id',
+        `receiver_name` VARCHAR(32) NOT NULL COMMENT '收货人',
+        `phone` VARCHAR(255) NOT NULL COMMENT '手机号(密文)',
+        `province` VARCHAR(32) DEFAULT NULL COMMENT '省份',
+        `city` VARCHAR(32) DEFAULT NULL COMMENT '城市',
+        `district` VARCHAR(32) DEFAULT NULL COMMENT '区县',
+        `detail` VARCHAR(255) NOT NULL COMMENT '详细地址',
+        `tag` VARCHAR(16) DEFAULT NULL COMMENT '地址标签',
+        `is_default` TINYINT(1) DEFAULT 0 COMMENT '是否默认地址',
+        `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+        `update_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+        PRIMARY KEY (`id`),
+        KEY `idx_user_id` (`user_id`),
+        CONSTRAINT `fk_addresses_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户地址表';
+    """,
     
     # ========== 2. 医院资源表 ==========
     
-    # (2) 科室表 departments
+    # (3) 科室表 departments
     """
     CREATE TABLE IF NOT EXISTS `departments` (
         `id` INT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -70,7 +91,7 @@ SQL_CREATE_TABLES = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='科室表';
     """,
     
-    # (3) 医生表 doctors
+    # (4) 医生表 doctors
     """
     CREATE TABLE IF NOT EXISTS `doctors` (
         `id` INT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -89,7 +110,7 @@ SQL_CREATE_TABLES = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='医生表';
     """,
     
-    # (4) 排班表 schedules (按周模板)
+    # (5) 排班表 schedules (按周模板)
     """
     CREATE TABLE IF NOT EXISTS `schedules` (
         `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -111,7 +132,7 @@ SQL_CREATE_TABLES = [
     
     # ========== 4. 就诊人管理 (提前创建，被 appointments 依赖) ==========
     
-    # (9) 门诊表 clinics
+    # (6) 门诊表 clinics
     """
     CREATE TABLE IF NOT EXISTS `clinics` (
         `id` INT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -123,15 +144,15 @@ SQL_CREATE_TABLES = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='门诊表';
     """,
     
-    # (8) 就诊人表 patients
+    # (7) 就诊人表 patients
     """
     CREATE TABLE IF NOT EXISTS `patients` (
         `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
         `user_id` BIGINT NOT NULL COMMENT '外键 -> users.id',
         `name` VARCHAR(32) NOT NULL COMMENT '就诊人姓名',
-        `phone` VARCHAR(11) NOT NULL COMMENT '就诊人手机号',
+        `phone` VARCHAR(255) NOT NULL COMMENT '就诊人手机号(密文)',
         `relation` VARCHAR(16) NOT NULL COMMENT '与用户关系',
-        `medical_id` VARCHAR(32) DEFAULT NULL COMMENT '病历号',
+        `medical_id` VARCHAR(255) DEFAULT NULL COMMENT '病历号(密文)',
         `clinic_id` INT DEFAULT NULL COMMENT '外键 -> clinics.id',
         `is_default` TINYINT(1) DEFAULT 0 COMMENT '是否为默认就诊人',
         `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
@@ -144,7 +165,7 @@ SQL_CREATE_TABLES = [
     
     # ========== 3. 核心业务表 ==========
     
-    # (5) 预约订单表 appointments
+    # (8) 预约订单表 appointments
     """
     CREATE TABLE IF NOT EXISTS `appointments` (
         `id` VARCHAR(32) NOT NULL COMMENT '订单号 (唯一)',
@@ -152,7 +173,7 @@ SQL_CREATE_TABLES = [
         `patient_id` BIGINT NOT NULL COMMENT '外键 -> patients.id',
         `schedule_id` BIGINT NOT NULL COMMENT '外键 -> schedules.id',
         `patient_name` VARCHAR(32) NOT NULL COMMENT '就诊人姓名 (快照)',
-        `patient_phone` VARCHAR(11) NOT NULL COMMENT '就诊人电话 (快照)',
+        `patient_phone` VARCHAR(255) NOT NULL COMMENT '就诊人电话(快照密文)',
         `desc` TEXT DEFAULT NULL COMMENT '病情描述/备注',
         `status` INT NOT NULL DEFAULT 0 COMMENT '状态: 0=待就诊, 1=已完成, 2=已取消, 3=已爽约',
         `appoint_date` DATE DEFAULT NULL COMMENT '具体预约日期',
@@ -168,41 +189,7 @@ SQL_CREATE_TABLES = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='预约订单表';
     """,
     
-    # (6) 评价表 comments
-    """
-    CREATE TABLE IF NOT EXISTS `comments` (
-        `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
-        `user_id` BIGINT NOT NULL COMMENT '外键 -> users.id',
-        `doctor_id` INT NOT NULL COMMENT '外键 -> doctors.id',
-        `order_id` VARCHAR(32) NOT NULL COMMENT '外键 -> appointments.id',
-        `score` INT NOT NULL DEFAULT 5 COMMENT '评分 (1-5星)',
-        `content` TEXT DEFAULT NULL COMMENT '评价内容',
-        `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '评价时间',
-        PRIMARY KEY (`id`),
-        KEY `idx_user_id` (`user_id`),
-        KEY `idx_doctor_id` (`doctor_id`),
-        KEY `idx_order_id` (`order_id`),
-        CONSTRAINT `fk_comments_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
-        CONSTRAINT `fk_comments_doctor` FOREIGN KEY (`doctor_id`) REFERENCES `doctors` (`id`) ON DELETE CASCADE,
-        CONSTRAINT `fk_comments_order` FOREIGN KEY (`order_id`) REFERENCES `appointments` (`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='评价表';
-    """,
-    
-    # (7) 在线咨询记录表 consultations
-    """
-    CREATE TABLE IF NOT EXISTS `consultations` (
-        `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
-        `user_id` BIGINT NOT NULL COMMENT '外键 -> users.id',
-        `content` TEXT NOT NULL COMMENT '咨询内容',
-        `reply` TEXT DEFAULT NULL COMMENT '医生回复内容',
-        `reply_time` DATETIME DEFAULT NULL COMMENT '回复时间',
-        PRIMARY KEY (`id`),
-        KEY `idx_user_id` (`user_id`),
-        CONSTRAINT `fk_consultations_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='在线咨询记录表';
-    """,
-    
-    # (10) 轮播图表 banners
+    # (9) 轮播图表 banners
     """
     CREATE TABLE IF NOT EXISTS `banners` (
         `id` INT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -214,7 +201,7 @@ SQL_CREATE_TABLES = [
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='轮播图表';
     """,
 
-    # (16) 静态资源配置表 site_resources
+    # (10) 静态资源配置表 site_resources
     """
     CREATE TABLE IF NOT EXISTS `site_resources` (
         `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -414,19 +401,19 @@ def main():
         sys.exit(1)
     
     # 创建表
-    print(f"\n[2/2] 创建数据表 (共 16 张)...")
+    print(f"\n[2/2] 创建数据表 (共 15 张)...")
     table_names = [
-        "users", "departments", "doctors", "schedules",
-        "clinics", "patients", "appointments", "comments", "consultations", "banners", "site_resources",
-        "product_categories", "products", "cart_items", "orders", "order_items"
+        "users", "addresses", "departments", "doctors", "schedules",
+        "clinics", "patients", "appointments", "banners", "site_resources",
+        "product_categories", "products", "cart_items", "orders", "order_items",
     ]
     
     for i, sql in enumerate(SQL_CREATE_TABLES):
         try:
             cursor.execute(sql)
-            print(f"  ✓ ({i+1}/16) {table_names[i]}")
+            print(f"  ✓ ({i+1}/15) {table_names[i]}")
         except Exception as e:
-            print(f"  ✗ ({i+1}/16) {table_names[i]} - 失败: {e}")
+            print(f"  ✗ ({i+1}/15) {table_names[i]} - 失败: {e}")
     
     conn.commit()
     cursor.close()
@@ -437,25 +424,14 @@ def main():
     print("✅ 数据库初始化完成!")
     print("=" * 60)
     print(f"""
-数据库结构:
-  ┌───────────────────────────────────────────────────────┐
-  │  dental_appointment                                   │
-  ├───────────────────────────────────────────────────────┤
-  │  1. users          用户表                             │
-  │  2. departments    科室表                             │
-  │  3. doctors        医生表           (FK -> 2)         │
-  │  4. schedules      排班表           (FK -> 3)         │
-  │  5. clinics        门诊表                             │
-  │  6. patients       就诊人表         (FK -> 1, 5)      │
-  │  7. appointments   预约订单表       (FK -> 1, 4, 6)   │
-  │  8. comments       评价表           (FK -> 1, 3, 7)   │
-  │  9. consultations  在线咨询表       (FK -> 1)         │
-  │ 10. banners        轮播图表                             │
-  │ 11. site_resources 静态资源配置表                       │
-  │ 12~16. shop相关表  分类/商品/购物车/订单/明细          │
-  └───────────────────────────────────────────────────────┘
+数据库结构：
+  - 共 15 张表
+  - users / addresses / departments / doctors / schedules
+  - clinics / patients / appointments
+  - banners / site_resources
+  - product_categories / products / cart_items / orders / order_items
 
-下一步:
+下一步：
   1. 运行 python seed_data.py 填充测试数据
   2. 或在 Django 中配置 settings.py 连接此数据库
 """)
@@ -463,3 +439,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+

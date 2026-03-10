@@ -103,20 +103,35 @@
 .btn-add {
   flex: 1;
   height: 70rpx;
-  line-height: 70rpx;
   background: #ffedd5;
   color: #ff6b00;
   font-size: 28rpx;
   border-radius: 35rpx 0 0 35rpx;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  box-sizing: border-box;
 }
 .btn-buy {
   flex: 1;
   height: 70rpx;
-  line-height: 70rpx;
   background: #ff6b00;
   color: #fff;
   font-size: 28rpx;
   border-radius: 0 35rpx 35rpx 0;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.btn-add::after,
+.btn-buy::after {
+  border: none;
 }

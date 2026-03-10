@@ -2,20 +2,25 @@
   "pages": [
     "pages/index/index",
     "pages/intro/intro",
+    "pages/doctor-poster/doctor-poster",
     "pages/shop/shop",
     "pages/profile/profile",
     "pages/auth/auth",
     "pages/userinfo/userinfo",
     "pages/patient/patient",
     "pages/patient-form/patient-form",
+    "pages/address/address",
+    "pages/address-form/address-form",
     "pages/dept-select/dept-select",
     "pages/doctor-list/doctor-list",
     "pages/doctor-detail/doctor-detail",
     "pages/appointment/appointment",
+    "pages/product-list/product-list",
     "pages/product-detail/product-detail",
     "pages/cart/cart",
     "pages/order-confirm/order-confirm",
     "pages/my-orders/my-orders",
+    "pages/my-order-detail/my-order-detail",
     "pages/my-appointment/my-appointment",
     "pages/consult/consult"
   ],
@@ -27,7 +32,7 @@
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#ff6b00",
+    "selectedColor": "#4d9bf4",
     "backgroundColor": "#ffffff",
     "list": [
       {
